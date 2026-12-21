@@ -3,30 +3,13 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import { legalMetadata } from "@/lib/legal-metadata";
 
-const title = "Aviso Legal";
-const description = `Información legal y términos de uso de ${SITE.name} Logroño.`;
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: {
-    canonical: "/aviso-legal",
-  },
-  openGraph: {
-    title: `${title} | SOHO ★`,
-    description,
-    url: "/aviso-legal",
-    type: "website",
-    locale: SITE.locale,
-    siteName: "SOHO ★",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${title} | SOHO ★`,
-    description,
-  },
-};
+export const metadata: Metadata = legalMetadata(
+  "Aviso Legal",
+  `Información legal y términos de uso de ${SITE.name} Logroño.`,
+  "/aviso-legal",
+);
 
 export default function AvisoLegal() {
   return (

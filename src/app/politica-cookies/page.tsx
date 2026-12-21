@@ -3,30 +3,13 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import { legalMetadata } from "@/lib/legal-metadata";
 
-const title = "Política de Cookies";
-const description = `Información sobre el uso de cookies en el sitio web de ${SITE.name} Logroño.`;
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: {
-    canonical: "/politica-cookies",
-  },
-  openGraph: {
-    title: `${title} | SOHO ★`,
-    description,
-    url: "/politica-cookies",
-    type: "website",
-    locale: SITE.locale,
-    siteName: "SOHO ★",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${title} | SOHO ★`,
-    description,
-  },
-};
+export const metadata: Metadata = legalMetadata(
+  "Política de Cookies",
+  `Información sobre el uso de cookies en el sitio web de ${SITE.name} Logroño.`,
+  "/politica-cookies",
+);
 
 export default function PoliticaCookies() {
   return (
