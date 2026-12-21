@@ -1,8 +1,16 @@
-"use client";
-
+import type { Metadata } from "next";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import { SITE } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Aviso Legal",
+  description: `Información legal y términos de uso de ${SITE.name} Logroño.`,
+  alternates: {
+    canonical: "/aviso-legal",
+  },
+};
 
 export default function AvisoLegal() {
   return (
@@ -44,21 +52,21 @@ export default function AvisoLegal() {
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <h3 className="text-[#ff0080] font-semibold mb-2">Razón Social</h3>
-                    <p className="text-gray-300">MAVICOL BAR SL</p>
-                    <p className="text-gray-500 text-sm mt-1">(Comercialmente: Mavicol Bar)</p>
+                    <p className="text-gray-300">Inversiones Farime S.L.</p>
+                    <p className="text-gray-500 text-sm mt-1">(Comercialmente: SOHO Bretón)</p>
                   </div>
                   <div>
                     <h3 className="text-[#ff0080] font-semibold mb-2">CIF</h3>
-                    <p className="text-gray-300">B26297812</p>
+                    <p className="text-gray-300">B26565622</p>
                   </div>
                   <div>
                     <h3 className="text-[#ff0080] font-semibold mb-2">Domicilio Social</h3>
-                    <p className="text-gray-300">Calle Mercaderes, 5</p>
+                    <p className="text-gray-300">Calle Bretón de los Herreros, 30, bajo</p>
                     <p className="text-gray-300">26001 Logroño (La Rioja)</p>
                   </div>
                   <div>
                     <h3 className="text-[#ff0080] font-semibold mb-2">Contacto</h3>
-                    <p className="text-gray-300">Teléfono: 941 236 361</p>
+                    <p className="text-gray-300">Teléfono: 661 520 982</p>
                   </div>
                   <div className="md:col-span-2">
                     <h3 className="text-[#ff0080] font-semibold mb-2">Actividad</h3>
@@ -90,14 +98,14 @@ export default function AvisoLegal() {
                 <div className="legal-card">
                   <h3 className="text-white font-semibold mb-3">3. Propiedad Intelectual</h3>
                   <p className="text-gray-400 leading-relaxed">
-                    Todos los contenidos del sitio web, incluyendo textos, fotografías, gráficos, imágenes, iconos, tecnología, enlaces, contenidos audiovisuales o sonoros, así como su diseño gráfico y códigos fuente, son propiedad intelectual de MAVICOL BAR SL o de terceros, sin que puedan entenderse cedidos al usuario ninguno de los derechos de explotación reconocidos por la normativa vigente en materia de propiedad intelectual.
+                    Todos los contenidos del sitio web, incluyendo textos, fotografías, gráficos, imágenes, iconos, tecnología, enlaces, contenidos audiovisuales o sonoros, así como su diseño gráfico y códigos fuente, son propiedad intelectual de Inversiones Farime S.L. o de terceros, sin que puedan entenderse cedidos al usuario ninguno de los derechos de explotación reconocidos por la normativa vigente en materia de propiedad intelectual.
                   </p>
                 </div>
 
                 <div className="legal-card">
                   <h3 className="text-white font-semibold mb-3">4. Responsabilidad</h3>
                   <p className="text-gray-400 leading-relaxed">
-                    MAVICOL BAR SL no se hace responsable de los daños y perjuicios que se pudieran derivar de interferencias, omisiones, interrupciones, virus informáticos, averías telefónicas o desconexiones en el funcionamiento operativo del sistema electrónico, motivadas por causas ajenas a la empresa.
+                    Inversiones Farime S.L. no se hace responsable de los daños y perjuicios que se pudieran derivar de interferencias, omisiones, interrupciones, virus informáticos, averías telefónicas o desconexiones en el funcionamiento operativo del sistema electrónico, motivadas por causas ajenas a la empresa.
                   </p>
                 </div>
               </div>
@@ -108,10 +116,10 @@ export default function AvisoLegal() {
               <h2 className="legal-title">Limitación de Responsabilidad</h2>
               <div className="legal-card">
                 <p className="text-gray-400 leading-relaxed">
-                  MAVICOL BAR SL se compromete a realizar sus mejores esfuerzos para garantizar la disponibilidad y continuidad del sitio web y de los servicios. Sin embargo, no puede garantizar la ausencia de errores ni que la disponibilidad del servicio sea permanente e ininterrumpida.
+                  Inversiones Farime S.L. se compromete a realizar sus mejores esfuerzos para garantizar la disponibilidad y continuidad del sitio web y de los servicios. Sin embargo, no puede garantizar la ausencia de errores ni que la disponibilidad del servicio sea permanente e ininterrumpida.
                 </p>
                 <p className="text-gray-400 leading-relaxed mt-4">
-                  En ningún caso MAVICOL BAR SL será responsable por los daños y perjuicios de cualquier naturaleza que pudieran ocasionarse por el uso o la imposibilidad de uso del sitio web o de los contenidos, salvo en los supuestos previstos por la normativa vigente.
+                  En ningún caso Inversiones Farime S.L. será responsable por los daños y perjuicios de cualquier naturaleza que pudieran ocasionarse por el uso o la imposibilidad de uso del sitio web o de los contenidos, salvo en los supuestos previstos por la normativa vigente.
                 </p>
               </div>
             </section>
@@ -134,7 +142,7 @@ export default function AvisoLegal() {
               <h2 className="legal-title">Modificaciones</h2>
               <div className="legal-card">
                 <p className="text-gray-400 leading-relaxed">
-                  MAVICOL BAR SL se reserva el derecho de efectuar sin previo aviso las modificaciones que considere oportunas en su sitio web, pudiendo cambiar, suprimir o añadir tanto los contenidos y servicios que se presten a través del mismo como la forma en la que éstos aparezcan presentados o localizados en su sitio web.
+                  Inversiones Farime S.L. se reserva el derecho de efectuar sin previo aviso las modificaciones que considere oportunas en su sitio web, pudiendo cambiar, suprimir o añadir tanto los contenidos y servicios que se presten a través del mismo como la forma en la que éstos aparezcan presentados o localizados en su sitio web.
                 </p>
                 <p className="text-gray-400 leading-relaxed mt-4">
                   Asimismo, se reserva el derecho de modificar las presentes condiciones cuando lo considere oportuno, así como el uso del sitio web.
@@ -151,10 +159,10 @@ export default function AvisoLegal() {
                 </p>
                 <div className="flex flex-col gap-2">
                   <p className="text-gray-300">
-                    <span className="text-[#ff0080]">Teléfono:</span> 941 236 361
+                    <span className="text-[#ff0080]">Teléfono:</span> 661 520 982
                   </p>
                   <p className="text-gray-300">
-                    <span className="text-[#ff0080]">Dirección:</span> Calle Mercaderes, 5, 26001 Logroño (La Rioja)
+                    <span className="text-[#ff0080]">Dirección:</span> Calle Bretón de los Herreros, 30, bajo, 26001 Logroño (La Rioja)
                   </p>
                 </div>
               </div>
@@ -163,7 +171,7 @@ export default function AvisoLegal() {
             {/* Fecha de actualización */}
             <div className="text-center pt-8 border-t border-white/10">
               <p className="text-gray-500 text-sm">
-                Este Aviso Legal fue actualizado por última vez el 17 de diciembre de 2025.
+                Este Aviso Legal fue actualizado por última vez el 21 de diciembre de 2026.
               </p>
             </div>
 

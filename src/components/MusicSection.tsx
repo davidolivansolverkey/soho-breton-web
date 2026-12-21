@@ -99,6 +99,7 @@ export default function MusicSection() {
           <div className="spotify-embed-wrapper">
             <iframe 
               src="https://open.spotify.com/embed/playlist/7BL8iZJsAJeaa3agSJl381?utm_source=generator&theme=0"
+              title="Lista de reproducción de SOHO en Spotify"
               width="100%" 
               height="452" 
               frameBorder="0" 

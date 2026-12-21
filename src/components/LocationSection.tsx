@@ -97,6 +97,7 @@ export default function LocationSection() {
           <div className="map-wrapper">
             <iframe
               src="https://maps.google.com/maps?q=Calle+Bret%C3%B3n+de+los+Herreros+28,+Logro%C3%B1o,+La+Rioja,+Spain&t=&z=17&ie=UTF8&iwloc=&output=embed"
+              title="Mapa de SOHO en Calle Bretón de los Herreros, 28, Logroño"
               width="100%"
               height="450"
               style={{ border: 0 }}
@@ -119,7 +120,8 @@ export default function LocationSection() {
                 <h3 className="address-title">SOHO Bretón</h3>
                 <p className="address-text">
                   Calle Bretón de los Herreros, 28<br />
-                  26001 Logroño, La Rioja
+                  26001 Logroño, La Rioja<br />
+                  <a href="tel:+34661520982">661 520 982</a>
                 </p>
               </div>
               <a

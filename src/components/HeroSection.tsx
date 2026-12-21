@@ -100,16 +100,17 @@ export default function HeroSection() {
         </div>
 
         {/* Main Logo - SOHO SVG */}
-        <div
+        <h1
           className={`flex justify-center transition-all duration-1000 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`}
           style={{ transitionDelay: '0.6s' }}
         >
           <img 
             src="/logo-soho.svg" 
-            alt="SOHO" 
+            alt="" 
             className="h-24 md:h-36 lg:h-44 w-auto neon-logo-animation"
           />
-        </div>
+          <span className="sr-only">SOHO ★ | El Pub de Logroño</span>
+        </h1>
 
         {/* Subtitle - Hits */}
         <p

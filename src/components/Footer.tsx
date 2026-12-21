@@ -45,6 +45,11 @@ export default function Footer() {
           {/* Address */}
           <div className="text-gray-600 text-sm" style={{ marginTop: '3rem' }}>
             <p>Calle Bretón de los Herreros, 28 · 26001 Logroño, La Rioja</p>
+            <p>
+              <a href="tel:+34661520982" className="text-gray-500 hover:text-[#ff0080] transition-colors">
+                661 520 982
+              </a>
+            </p>
           </div>
 
           {/* Legal Links */}

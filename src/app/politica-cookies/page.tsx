@@ -1,8 +1,16 @@
-"use client";
-
+import type { Metadata } from "next";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import { SITE } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Política de Cookies",
+  description: `Información sobre el uso de cookies en el sitio web de ${SITE.name} Logroño.`,
+  alternates: {
+    canonical: "/politica-cookies",
+  },
+};
 
 export default function PoliticaCookies() {
   return (
@@ -208,10 +216,10 @@ export default function PoliticaCookies() {
                 </p>
                 <div className="flex flex-col gap-2">
                   <p className="text-gray-300">
-                    <span className="text-[#ff0080]">Teléfono:</span> 941 236 361
+                    <span className="text-[#ff0080]">Teléfono:</span> 661 520 982
                   </p>
                   <p className="text-gray-300">
-                    <span className="text-[#ff0080]">Dirección:</span> Calle Mercaderes, 5, 26001 Logroño (La Rioja)
+                    <span className="text-[#ff0080]">Dirección:</span> Calle Bretón de los Herreros, 30, bajo, 26001 Logroño (La Rioja)
                   </p>
                 </div>
               </div>
