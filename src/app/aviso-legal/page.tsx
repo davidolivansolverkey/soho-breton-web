@@ -4,11 +4,27 @@ import Footer from "@/components/Footer";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 
+const title = "Aviso Legal";
+const description = `Información legal y términos de uso de ${SITE.name} Logroño.`;
+
 export const metadata: Metadata = {
-  title: "Aviso Legal",
-  description: `Información legal y términos de uso de ${SITE.name} Logroño.`,
+  title,
+  description,
   alternates: {
     canonical: "/aviso-legal",
+  },
+  openGraph: {
+    title: `${title} | SOHO ★`,
+    description,
+    url: "/aviso-legal",
+    type: "website",
+    locale: SITE.locale,
+    siteName: "SOHO ★",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${title} | SOHO ★`,
+    description,
   },
 };
 

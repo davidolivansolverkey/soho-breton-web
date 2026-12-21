@@ -4,11 +4,27 @@ import Footer from "@/components/Footer";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 
+const title = "Política de Cookies";
+const description = `Información sobre el uso de cookies en el sitio web de ${SITE.name} Logroño.`;
+
 export const metadata: Metadata = {
-  title: "Política de Cookies",
-  description: `Información sobre el uso de cookies en el sitio web de ${SITE.name} Logroño.`,
+  title,
+  description,
   alternates: {
     canonical: "/politica-cookies",
+  },
+  openGraph: {
+    title: `${title} | SOHO ★`,
+    description,
+    url: "/politica-cookies",
+    type: "website",
+    locale: SITE.locale,
+    siteName: "SOHO ★",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${title} | SOHO ★`,
+    description,
   },
 };
 
@@ -228,7 +244,7 @@ export default function PoliticaCookies() {
             {/* Fecha de actualización */}
             <div className="text-center pt-8 border-t border-white/10">
               <p className="text-gray-500 text-sm">
-                Esta Política de Cookies fue actualizada por última vez el 17 de diciembre de 2025.
+                Esta Política de Cookies fue actualizada por última vez el 21 de diciembre de 2026.
               </p>
             </div>
 
