@@ -1,8 +1,15 @@
-"use client";
-
+import type { Metadata } from "next";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import { SITE } from "@/lib/site";
+import { legalMetadata } from "@/lib/legal-metadata";
+
+export const metadata: Metadata = legalMetadata(
+  "Política de Accesibilidad",
+  `Compromiso de accesibilidad web de ${SITE.name} Logroño.`,
+  "/politica-accesibilidad",
+);
 
 export default function PoliticaAccesibilidad() {
   return (
@@ -206,10 +213,10 @@ export default function PoliticaAccesibilidad() {
                 </p>
                 <div className="flex flex-col gap-2 mb-4">
                   <p className="text-gray-300">
-                    <span className="text-[#ff0080]">Teléfono:</span> 941 236 361
+                    <span className="text-[#ff0080]">Teléfono:</span> 661 520 982
                   </p>
                   <p className="text-gray-300">
-                    <span className="text-[#ff0080]">Dirección:</span> Calle Mercaderes, 5, 26001 Logroño (La Rioja)
+                    <span className="text-[#ff0080]">Dirección:</span> Calle Bretón de los Herreros, 30, bajo, 26001 Logroño (La Rioja)
                   </p>
                 </div>
                 <p className="text-gray-500 text-sm">
@@ -221,7 +228,7 @@ export default function PoliticaAccesibilidad() {
             {/* Fecha de actualización */}
             <div className="text-center pt-8 border-t border-white/10">
               <p className="text-gray-500 text-sm">
-                Esta Política de Accesibilidad fue actualizada por última vez el 17 de diciembre de 2025.
+                Esta Política de Accesibilidad fue actualizada por última vez el 21 de diciembre de 2026.
               </p>
             </div>
 

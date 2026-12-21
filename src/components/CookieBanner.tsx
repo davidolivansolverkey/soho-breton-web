@@ -16,9 +16,9 @@ export default function CookieBanner() {
         setTimeout(() => setIsAnimating(true), 50);
       }, 1500);
       return () => clearTimeout(timer);
-    } else {
-      setShowFloatingButton(true);
     }
+    const timer = setTimeout(() => setShowFloatingButton(true), 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const handleAcceptAll = () => {

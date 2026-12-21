@@ -1,8 +1,15 @@
-"use client";
-
+import type { Metadata } from "next";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import { SITE } from "@/lib/site";
+import { legalMetadata } from "@/lib/legal-metadata";
+
+export const metadata: Metadata = legalMetadata(
+  "Política de Privacidad",
+  `Política de privacidad y protección de datos personales en ${SITE.name} Logroño.`,
+  "/politica-privacidad",
+);
 
 export default function PoliticaPrivacidad() {
   return (
@@ -57,20 +64,20 @@ export default function PoliticaPrivacidad() {
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <h3 className="text-[#ff0080] font-semibold mb-2">Razón Social</h3>
-                    <p className="text-gray-300">MAVICOL BAR SL</p>
+                    <p className="text-gray-300">Inversiones Farime S.L.</p>
                   </div>
                   <div>
                     <h3 className="text-[#ff0080] font-semibold mb-2">CIF</h3>
-                    <p className="text-gray-300">B26297812</p>
+                    <p className="text-gray-300">B26565622</p>
                   </div>
                   <div>
                     <h3 className="text-[#ff0080] font-semibold mb-2">Domicilio</h3>
-                    <p className="text-gray-300">Calle Mercaderes, 5</p>
+                    <p className="text-gray-300">Calle Bretón de los Herreros, 30, bajo</p>
                     <p className="text-gray-300">26001 Logroño (La Rioja)</p>
                   </div>
                   <div>
                     <h3 className="text-[#ff0080] font-semibold mb-2">Contacto</h3>
-                    <p className="text-gray-300">Teléfono: 941 236 361</p>
+                    <p className="text-gray-300">Teléfono: 661 520 982</p>
                   </div>
                 </div>
               </div>
@@ -215,7 +222,7 @@ export default function PoliticaPrivacidad() {
                   </div>
                 </div>
                 <p className="text-gray-400 leading-relaxed mt-6">
-                  Para ejercer cualquiera de estos derechos, puedes contactar con nosotros a través del teléfono <strong className="text-white">941 236 361</strong> o en nuestra dirección: <strong className="text-white">Calle Mercaderes, 5, 26001 Logroño (La Rioja)</strong>.
+                  Para ejercer cualquiera de estos derechos, puedes contactar con nosotros a través del teléfono <strong className="text-white">661 520 982</strong> o en nuestra dirección: <strong className="text-white">Calle Bretón de los Herreros, 30, bajo, 26001 Logroño (La Rioja)</strong>.
                 </p>
               </div>
             </section>
@@ -272,10 +279,10 @@ export default function PoliticaPrivacidad() {
                 </p>
                 <div className="flex flex-col gap-2">
                   <p className="text-gray-300">
-                    <span className="text-[#ff0080]">Teléfono:</span> 941 236 361
+                    <span className="text-[#ff0080]">Teléfono:</span> 661 520 982
                   </p>
                   <p className="text-gray-300">
-                    <span className="text-[#ff0080]">Dirección:</span> Calle Mercaderes, 5, 26001 Logroño (La Rioja)
+                    <span className="text-[#ff0080]">Dirección:</span> Calle Bretón de los Herreros, 30, bajo, 26001 Logroño (La Rioja)
                   </p>
                 </div>
                 <p className="text-gray-500 text-sm mt-4">
@@ -287,7 +294,7 @@ export default function PoliticaPrivacidad() {
             {/* Fecha de actualización */}
             <div className="text-center pt-8 border-t border-white/10">
               <p className="text-gray-500 text-sm">
-                Esta Política de Privacidad fue actualizada por última vez el 17 de diciembre de 2025.
+                Esta Política de Privacidad fue actualizada por última vez el 21 de diciembre de 2026.
               </p>
             </div>
 

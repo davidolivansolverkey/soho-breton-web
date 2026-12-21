@@ -4,7 +4,12 @@ import { motion } from "framer-motion";
 
 export default function LoadingScreen() {
   return (
-    <div className="fixed inset-0 z-[100] bg-[#0a0a0a] flex items-center justify-center overflow-hidden">
+    <div
+      className="loading-screen fixed inset-0 z-[100] bg-[#0a0a0a] flex items-center justify-center overflow-hidden overscroll-none touch-none"
+      role="status"
+      aria-live="polite"
+      aria-label="Cargando SOHO"
+    >
       {/* Ambient glow background */}
       <motion.div
         className="absolute w-[300px] h-[300px] md:w-[400px] md:h-[400px] rounded-full"
