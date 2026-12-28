@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
           },
         ],
         destination: "https://www.sohobreton.es/:path*",
+        // 308 permanente (conserva el método). El 307 de Vercel → Domains se revisa aparte.
         permanent: true,
       },
     ];

@@ -3,6 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { NeonBeerBottle, NeonCocktailGlass } from "./NeonDecorations";
+import { SITE } from "@/lib/site";
 
 export default function LocationSection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -96,8 +97,8 @@ export default function LocationSection() {
         >
           <div className="map-wrapper">
             <iframe
-              src="https://maps.google.com/maps?q=Calle+Bret%C3%B3n+de+los+Herreros+28,+Logro%C3%B1o,+La+Rioja,+Spain&t=&z=17&ie=UTF8&iwloc=&output=embed"
-              title="Mapa de SOHO en Calle Bretón de los Herreros, 28, Logroño"
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(`${SITE.address.streetAddress}, ${SITE.address.addressLocality}, ${SITE.address.addressRegion}, Spain`)}&t=&z=17&ie=UTF8&iwloc=&output=embed`}
+              title={`Mapa de SOHO en ${SITE.address.streetAddress}, ${SITE.address.addressLocality}`}
               width="100%"
               height="450"
               style={{ border: 0 }}
@@ -119,13 +120,13 @@ export default function LocationSection() {
               <div className="address-info">
                 <h3 className="address-title">SOHO Bretón</h3>
                 <p className="address-text">
-                  Calle Bretón de los Herreros, 28<br />
-                  26001 Logroño, La Rioja<br />
-                  <a href="tel:+34661520982">661 520 982</a>
+                  {SITE.address.streetAddress}<br />
+                  {SITE.address.postalCode} {SITE.address.addressLocality}, {SITE.address.addressRegion}<br />
+                  <a href={`tel:${SITE.telephone.replace(/\s/g, "")}`}>{SITE.telephoneDisplay}</a>
                 </p>
               </div>
               <a
-                href="https://maps.google.com/?q=Calle+Breton+de+los+Herreros+28+Logroño"
+                href={`https://maps.google.com/?q=${encodeURIComponent(`${SITE.address.streetAddress} ${SITE.address.addressLocality}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="directions-btn"

@@ -3,20 +3,39 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect } from "react";
 import { NeonWineGlass, NeonMusicNote } from "./NeonDecorations";
+import { useCookieConsent } from "@/components/CookieConsentProvider";
+import ThirdPartyPlaceholder from "@/components/ThirdPartyPlaceholder";
+import { hasEmbedSocialConsent } from "@/lib/cookie-consent";
+
+const EMBEDSOCIAL_SCRIPT_ID = "EmbedSocialHashtagScript";
+
+function unloadEmbedSocial() {
+  document.getElementById(EMBEDSOCIAL_SCRIPT_ID)?.remove();
+  document.querySelectorAll('script[src*="embedsocial.com"]').forEach((node) => node.remove());
+}
 
 export default function GallerySection() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const { consent, ready } = useCookieConsent();
+  const allowEmbed = ready && hasEmbedSocialConsent(consent);
 
-  // Cargar el script de EmbedSocial
   useEffect(() => {
-    if (document.getElementById("EmbedSocialHashtagScript")) return;
-    
+    if (!allowEmbed) {
+      unloadEmbedSocial();
+      return;
+    }
+
+    unloadEmbedSocial();
     const script = document.createElement("script");
-    script.id = "EmbedSocialHashtagScript";
+    script.id = EMBEDSOCIAL_SCRIPT_ID;
     script.src = "https://embedsocial.com/cdn/ht.js";
     document.head.appendChild(script);
-  }, []);
+
+    return () => {
+      unloadEmbedSocial();
+    };
+  }, [allowEmbed]);
 
   return (
     <section
@@ -109,7 +128,7 @@ export default function GallerySection() {
           </p>
         </motion.div>
 
-        {/* EmbedSocial Instagram Widget */}
+        {/* EmbedSocial Instagram Widget — solo con consentimiento */}
         <motion.div
           className="instagram-feed-container"
           style={{ maxWidth: '100%', margin: '0 auto' }}
@@ -117,24 +136,14 @@ export default function GallerySection() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.3 }}
         >
-          <div 
-            className="embedsocial-hashtag" 
-            data-ref="af7ad5dcae74f223d7ead87bd3fa4d552013ca1b"
-          >
-            <a 
-              className="feed-powered-by-es feed-powered-by-es-slider-img es-widget-branding" 
-              href="https://embedsocial.com/social-media-aggregator/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              title="Instagram widget"
-            >
-              <img 
-                src="https://embedsocial.com/cdn/icon/embedsocial-logo.webp" 
-                alt="EmbedSocial"
-              />
-              <div className="es-widget-branding-text">Instagram widget</div>
-            </a>
-          </div>
+          {allowEmbed ? (
+            <div
+              className="embedsocial-hashtag"
+              data-ref="af7ad5dcae74f223d7ead87bd3fa4d552013ca1b"
+            />
+          ) : (
+            <ThirdPartyPlaceholder variant="instagram" />
+          )}
         </motion.div>
 
         {/* Instagram CTA Button */}
@@ -156,7 +165,7 @@ export default function GallerySection() {
             <span>Seguir @sohobreton</span>
           </a>
           
-          <p className="text-gray-500 text-sm mt-4">
+          <p className="text-gray-400 text-sm mt-4">
             Dale follow y etiquétanos en tus stories
           </p>
         </motion.div>

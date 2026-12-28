@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Link from "next/link";
-import { SITE } from "@/lib/site";
+import { SITE, SITE_EMAIL } from "@/lib/site";
 import { legalMetadata } from "@/lib/legal-metadata";
 
 export const metadata: Metadata = legalMetadata(
@@ -22,14 +22,14 @@ export default function PoliticaAccesibilidad() {
 
       <Navigation />
       
-      <main className="relative z-10 legal-page-content">
+      <main id="contenido-principal" tabIndex={-1} className="relative z-10 legal-page-content">
         <div className="section-container">
           {/* Breadcrumb */}
           <nav className="mb-8">
-            <Link href="/" className="text-gray-500 hover:text-[#ff0080] transition-colors text-sm">
+            <Link href="/" className="text-gray-400 hover:text-[#ff0080] transition-colors text-sm">
               Inicio
             </Link>
-            <span className="text-gray-600 mx-2">/</span>
+            <span className="text-gray-400 mx-2">/</span>
             <span className="text-white text-sm">Política de Accesibilidad</span>
           </nav>
 
@@ -213,10 +213,16 @@ export default function PoliticaAccesibilidad() {
                 </p>
                 <div className="flex flex-col gap-2 mb-4">
                   <p className="text-gray-300">
-                    <span className="text-[#ff0080]">Teléfono:</span> 661 520 982
+                    <span className="text-[#ff0080]">Teléfono:</span> {SITE.telephoneDisplay}
                   </p>
+                  {SITE_EMAIL ? (
+                    <p className="text-gray-300">
+                      <span className="text-[#ff0080]">Email:</span>{" "}
+                      <a href={`mailto:${SITE_EMAIL}`} className="underline underline-offset-2 hover:text-[#ff0080]">{SITE_EMAIL}</a>
+                    </p>
+                  ) : null}
                   <p className="text-gray-300">
-                    <span className="text-[#ff0080]">Dirección:</span> Calle Bretón de los Herreros, 30, bajo, 26001 Logroño (La Rioja)
+                    <span className="text-[#ff0080]">Dirección:</span> {SITE.legalAddress.streetAddress}, {SITE.legalAddress.postalCode} {SITE.legalAddress.addressLocality} ({SITE.legalAddress.addressRegion})
                   </p>
                 </div>
                 <p className="text-gray-500 text-sm">

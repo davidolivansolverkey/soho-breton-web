@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Link from "next/link";
-import { SITE } from "@/lib/site";
+import { SITE, SITE_EMAIL } from "@/lib/site";
 import { legalMetadata } from "@/lib/legal-metadata";
 
 export const metadata: Metadata = legalMetadata(
@@ -22,14 +22,14 @@ export default function PoliticaPrivacidad() {
 
       <Navigation />
       
-      <main className="relative z-10 legal-page-content">
+      <main id="contenido-principal" tabIndex={-1} className="relative z-10 legal-page-content">
         <div className="section-container">
           {/* Breadcrumb */}
           <nav className="mb-8">
-            <Link href="/" className="text-gray-500 hover:text-[#ff0080] transition-colors text-sm">
+            <Link href="/" className="text-gray-400 hover:text-[#ff0080] transition-colors text-sm">
               Inicio
             </Link>
-            <span className="text-gray-600 mx-2">/</span>
+            <span className="text-gray-400 mx-2">/</span>
             <span className="text-white text-sm">Política de Privacidad</span>
           </nav>
 
@@ -64,20 +64,25 @@ export default function PoliticaPrivacidad() {
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <h3 className="text-[#ff0080] font-semibold mb-2">Razón Social</h3>
-                    <p className="text-gray-300">Inversiones Farime S.L.</p>
+                    <p className="text-gray-300">{SITE.legalName}</p>
                   </div>
                   <div>
                     <h3 className="text-[#ff0080] font-semibold mb-2">CIF</h3>
-                    <p className="text-gray-300">B26565622</p>
+                    <p className="text-gray-300">{SITE.taxId}</p>
                   </div>
                   <div>
                     <h3 className="text-[#ff0080] font-semibold mb-2">Domicilio</h3>
-                    <p className="text-gray-300">Calle Bretón de los Herreros, 30, bajo</p>
-                    <p className="text-gray-300">26001 Logroño (La Rioja)</p>
+                    <p className="text-gray-300">{SITE.legalAddress.streetAddress}</p>
+                    <p className="text-gray-300">{SITE.legalAddress.postalCode} {SITE.legalAddress.addressLocality} ({SITE.legalAddress.addressRegion})</p>
                   </div>
                   <div>
                     <h3 className="text-[#ff0080] font-semibold mb-2">Contacto</h3>
-                    <p className="text-gray-300">Teléfono: 661 520 982</p>
+                    <p className="text-gray-300">Teléfono: {SITE.telephoneDisplay}</p>
+                    {SITE_EMAIL ? (
+                      <p className="text-gray-300">
+                        Email: <a href={`mailto:${SITE_EMAIL}`} className="underline underline-offset-2 hover:text-[#ff0080]">{SITE_EMAIL}</a>
+                      </p>
+                    ) : null}
                   </div>
                 </div>
               </div>
@@ -222,7 +227,7 @@ export default function PoliticaPrivacidad() {
                   </div>
                 </div>
                 <p className="text-gray-400 leading-relaxed mt-6">
-                  Para ejercer cualquiera de estos derechos, puedes contactar con nosotros a través del teléfono <strong className="text-white">661 520 982</strong> o en nuestra dirección: <strong className="text-white">Calle Bretón de los Herreros, 30, bajo, 26001 Logroño (La Rioja)</strong>.
+                  Para ejercer cualquiera de estos derechos, puedes contactar con nosotros a través del teléfono <strong className="text-white">{SITE.telephoneDisplay}</strong> o en nuestra dirección: <strong className="text-white">{SITE.legalAddress.streetAddress}, {SITE.legalAddress.postalCode} {SITE.legalAddress.addressLocality} ({SITE.legalAddress.addressRegion})</strong>.
                 </p>
               </div>
             </section>
@@ -279,10 +284,16 @@ export default function PoliticaPrivacidad() {
                 </p>
                 <div className="flex flex-col gap-2">
                   <p className="text-gray-300">
-                    <span className="text-[#ff0080]">Teléfono:</span> 661 520 982
+                    <span className="text-[#ff0080]">Teléfono:</span> {SITE.telephoneDisplay}
                   </p>
+                  {SITE_EMAIL ? (
+                    <p className="text-gray-300">
+                      <span className="text-[#ff0080]">Email:</span>{" "}
+                      <a href={`mailto:${SITE_EMAIL}`} className="underline underline-offset-2 hover:text-[#ff0080]">{SITE_EMAIL}</a>
+                    </p>
+                  ) : null}
                   <p className="text-gray-300">
-                    <span className="text-[#ff0080]">Dirección:</span> Calle Bretón de los Herreros, 30, bajo, 26001 Logroño (La Rioja)
+                    <span className="text-[#ff0080]">Dirección:</span> {SITE.legalAddress.streetAddress}, {SITE.legalAddress.postalCode} {SITE.legalAddress.addressLocality} ({SITE.legalAddress.addressRegion})
                   </p>
                 </div>
                 <p className="text-gray-500 text-sm mt-4">
