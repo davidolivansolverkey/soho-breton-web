@@ -20,7 +20,7 @@ export default function Home() {
 
         <Navigation />
 
-        <main className="relative z-10">
+        <main id="contenido-principal" tabIndex={-1} className="relative z-10">
           <HeroSection />
           <Marquee />
           <AboutSection />

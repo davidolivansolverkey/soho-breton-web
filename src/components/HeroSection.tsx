@@ -109,7 +109,7 @@ export default function HeroSection() {
             alt="" 
             className="h-24 md:h-36 lg:h-44 w-auto neon-logo-animation"
           />
-          <span className="sr-only">SOHO ★ | El Pub de Logroño</span>
+          <span className="sr-only">SOHO ★ | Bar de copas y tardeo en el centro de Logroño</span>
         </h1>
 
         {/* Subtitle - Hits */}

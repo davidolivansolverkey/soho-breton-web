@@ -1,18 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import CookieBanner from "@/components/CookieBanner";
-import { SITE, SITE_URL, getSiteUrl } from "@/lib/site";
+import { CookieConsentProvider } from "@/components/CookieConsentProvider";
+import { MotionPreferenceProvider } from "@/components/MotionPreferenceProvider";
+import SkipLink from "@/components/SkipLink";
+import { HOME_TITLE, HOME_TITLE_SHORT, SITE, SITE_URL, getSiteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "SOHO ★ | El Pub de Logroño",
+    default: HOME_TITLE,
     template: "%s | SOHO ★",
   },
   description: SITE.description,
   applicationName: "SOHO ★",
   keywords:
-    "soho, logroño, pub, tardeo, música, cocktails, terraza, bretón de los herreros, discoteca, bar",
+    "soho, logroño, pub, tardeo, bar de copas, música, cocktails, terraza, bretón de los herreros, discoteca, bar",
   alternates: {
     canonical: "/",
   },
@@ -28,7 +31,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "SOHO ★ | El Pub de Logroño",
+    title: HOME_TITLE_SHORT,
     description: "El referente del tardeo en Logroño. Hits del momento + temazos del recuerdo.",
     type: "website",
     locale: SITE.locale,
@@ -37,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SOHO ★ | El Pub de Logroño",
+    title: HOME_TITLE_SHORT,
     description: "El referente del tardeo en Logroño. Hits del momento + temazos del recuerdo.",
   },
   icons: {
@@ -96,8 +99,13 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased" style={{ fontFamily: "'Outfit', sans-serif" }}>
-        {children}
-        <CookieBanner />
+        <SkipLink />
+        <CookieConsentProvider>
+          <MotionPreferenceProvider>
+            {children}
+            <CookieBanner />
+          </MotionPreferenceProvider>
+        </CookieConsentProvider>
       </body>
     </html>
   );

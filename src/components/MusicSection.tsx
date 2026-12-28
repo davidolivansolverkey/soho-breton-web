@@ -3,10 +3,16 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { NeonHeadphones, NeonDiscoBall } from "./NeonDecorations";
+import { useCookieConsent } from "@/components/CookieConsentProvider";
+import ThirdPartyPlaceholder from "@/components/ThirdPartyPlaceholder";
+import { hasSpotifyConsent } from "@/lib/cookie-consent";
+import { SPOTIFY_EMBED_URL, SPOTIFY_OPEN_URL } from "@/lib/site";
 
 export default function MusicSection() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const { consent, ready } = useCookieConsent();
+  const allowSpotify = ready && hasSpotifyConsent(consent);
 
   return (
     <section
@@ -97,23 +103,27 @@ export default function MusicSection() {
           transition={{ duration: 0.5, delay: 0.3 }}
         >
           <div className="spotify-embed-wrapper">
-            <iframe 
-              src="https://open.spotify.com/embed/playlist/7BL8iZJsAJeaa3agSJl381?utm_source=generator&theme=0"
-              title="Lista de reproducción de SOHO en Spotify"
-              width="100%" 
-              height="452" 
-              frameBorder="0" 
-              allowFullScreen
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-              loading="lazy"
-              className="spotify-iframe"
-            />
+            {allowSpotify ? (
+              <iframe
+                src={SPOTIFY_EMBED_URL}
+                title="Lista de reproducción de SOHO en Spotify"
+                width="100%"
+                height="452"
+                frameBorder="0"
+                allowFullScreen
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+                className="spotify-iframe"
+              />
+            ) : (
+              <ThirdPartyPlaceholder variant="spotify" />
+            )}
           </div>
           
           {/* Spotify CTA */}
           <div className="spotify-cta">
             <a 
-              href="https://open.spotify.com/playlist/0vknKlPbeQIbccCDYPGJiv"
+              href={SPOTIFY_OPEN_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="spotify-open-btn"

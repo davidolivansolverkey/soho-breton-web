@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Link from "next/link";
-import { SITE } from "@/lib/site";
+import { SITE, SITE_EMAIL } from "@/lib/site";
 import { legalMetadata } from "@/lib/legal-metadata";
 
 export const metadata: Metadata = legalMetadata(
@@ -22,14 +22,14 @@ export default function PoliticaCookies() {
 
       <Navigation />
       
-      <main className="relative z-10 legal-page-content">
+      <main id="contenido-principal" tabIndex={-1} className="relative z-10 legal-page-content">
         <div className="section-container">
           {/* Breadcrumb */}
           <nav className="mb-8">
-            <Link href="/" className="text-gray-500 hover:text-[#ff0080] transition-colors text-sm">
+            <Link href="/" className="text-gray-400 hover:text-[#ff0080] transition-colors text-sm">
               Inicio
             </Link>
-            <span className="text-gray-600 mx-2">/</span>
+            <span className="text-gray-400 mx-2">/</span>
             <span className="text-white text-sm">Política de Cookies</span>
           </nav>
 
@@ -179,7 +179,17 @@ export default function PoliticaCookies() {
                 </div>
 
                 <div className="legal-card">
-                  <h3 className="text-white font-semibold mb-3">2. Herramientas de Terceros</h3>
+                  <h3 className="text-white font-semibold mb-3">2. Cambiar o revocar el consentimiento</h3>
+                  <p className="text-gray-400 leading-relaxed">
+                    Puedes modificar o revocar tu elección en cualquier momento desde el pie de página
+                    («Configurar cookies») o el botón flotante de cookies. «Solo necesarias» impide
+                    la carga de EmbedSocial y Spotify. «Aceptar todas» habilita analítica y contenidos
+                    de terceros. La preferencia se guarda en tu navegador.
+                  </p>
+                </div>
+
+                <div className="legal-card">
+                  <h3 className="text-white font-semibold mb-3">3. Herramientas de Terceros</h3>
                   <p className="text-gray-400 leading-relaxed">
                     También puedes utilizar herramientas de terceros para gestionar las cookies, como extensiones del navegador que te permiten controlar qué cookies se instalan en tu dispositivo.
                   </p>
@@ -194,14 +204,32 @@ export default function PoliticaCookies() {
                 <p className="text-gray-400 leading-relaxed mb-4">
                   Nuestro sitio web puede utilizar servicios de terceros que instalan cookies en tu dispositivo. Estos servicios incluyen:
                 </p>
-                <div className="mt-4">
-                  <h4 className="text-white font-medium mb-2">Google Analytics</h4>
-                  <p className="text-gray-400 leading-relaxed">
-                    Utilizamos Google Analytics para analizar el tráfico de nuestro sitio web. Google Analytics utiliza cookies para recopilar información sobre cómo utilizas nuestro sitio. Para más información, visita la{" "}
-                    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#ff0080] hover:underline">
-                      Política de Privacidad de Google
-                    </a>.
-                  </p>
+                <div className="mt-4 space-y-4">
+                  <div>
+                    <h4 className="text-white font-medium mb-2">Google Analytics (a través de EmbedSocial)</h4>
+                    <p className="text-gray-400 leading-relaxed">
+                      El widget de Instagram de EmbedSocial puede cargar Google Analytics
+                      (identificadores UA-75720735-1 y G-QVC6CQWWCF). Este script no se
+                      inserta hasta que aceptas cookies analíticas o de terceros. Para más información, visita la{" "}
+                      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#ff0080] hover:underline">
+                        Política de Privacidad de Google
+                      </a>.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="text-white font-medium mb-2">EmbedSocial (Instagram)</h4>
+                    <p className="text-gray-400 leading-relaxed">
+                      Muestra el feed de Instagram. Se bloquea hasta el consentimiento
+                      explícito de cookies analíticas o de terceros.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="text-white font-medium mb-2">Spotify</h4>
+                    <p className="text-gray-400 leading-relaxed">
+                      El reproductor incrustado puede instalar cookies de Spotify (sp_t, sp_landing).
+                      No se carga el iframe hasta que aceptas cookies de terceros.
+                    </p>
+                  </div>
                 </div>
               </div>
             </section>
@@ -215,10 +243,16 @@ export default function PoliticaCookies() {
                 </p>
                 <div className="flex flex-col gap-2">
                   <p className="text-gray-300">
-                    <span className="text-[#ff0080]">Teléfono:</span> 661 520 982
+                    <span className="text-[#ff0080]">Teléfono:</span> {SITE.telephoneDisplay}
                   </p>
+                  {SITE_EMAIL ? (
+                    <p className="text-gray-300">
+                      <span className="text-[#ff0080]">Email:</span>{" "}
+                      <a href={`mailto:${SITE_EMAIL}`} className="underline underline-offset-2 hover:text-[#ff0080]">{SITE_EMAIL}</a>
+                    </p>
+                  ) : null}
                   <p className="text-gray-300">
-                    <span className="text-[#ff0080]">Dirección:</span> Calle Bretón de los Herreros, 30, bajo, 26001 Logroño (La Rioja)
+                    <span className="text-[#ff0080]">Dirección:</span> {SITE.legalAddress.streetAddress}, {SITE.legalAddress.postalCode} {SITE.legalAddress.addressLocality} ({SITE.legalAddress.addressRegion})
                   </p>
                 </div>
               </div>

@@ -97,9 +97,12 @@ export default function Navigation() {
 
             {/* Mobile Menu Button */}
             <button
+              type="button"
               className="md:hidden relative w-10 h-10 flex flex-col justify-center items-center gap-1.5"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label="Menu"
+              aria-label={isMobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="menu-movil"
             >
               <span
                 className={`w-6 h-0.5 bg-white transition-all duration-300 ${
@@ -123,6 +126,7 @@ export default function Navigation() {
 
       {/* Mobile Menu */}
       <div
+        id="menu-movil"
         className={`fixed inset-0 z-40 bg-[#0a0a0a] md:hidden flex flex-col items-center justify-center gap-8 transition-all duration-300 ${
           isMobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
         }`}
